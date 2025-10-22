@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>壁纸</title>
+    <style>
+      body,
+      html {
+        position: absolute;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: rgb(32, 33, 41);
+        /* 隐藏鼠标光标 */
+      }
+
+      canvas {
+        position: absolute;
+        display: block;
+      }
+    </style>
+    <link rel="stylesheet" href="./css/clockStyle.css" />
+    <link rel="stylesheet" href="./css/clock_face.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+    <div class="clock">
+      <div class="clock-face">
+        
+       <div class="number" style="transform: rotate(30deg) translateY(-85px) ;"><span style="transform: rotate(-30deg);">I</span></div>
+    <div class="number" style="transform: rotate(60deg) translateY(-85px);"><span style="transform: rotate(-60deg);">II</span></div>
+    <div class="number" style="transform: rotate(90deg) translateY(-230px) scale(0.5);"><span style="transform: rotate(0deg);"> 口</span></div>
+    <div class="number" style="transform: rotate(90deg) translateY(90px) scale(2);"><span style="transform: rotate(-90deg);"> III</span></div>
+    <div class="number" style="transform: rotate(120deg) translateY(-85px);"><span style="transform: rotate(-120deg);">IV</span></div>
+    <div class="number" style="transform: rotate(150deg) translateY(-85px);"><span style="transform: rotate(-150deg);">V</span></div>
+    <div class="number" style="transform: rotate(180deg) translateY(-230px) scale(0.5);"><span style="transform: rotate(0deg);">口</span></div>
+    <div class="number" style="transform: rotate(180deg) translateY(90px) scale(2);"><span style="transform: rotate(-180deg);">VI</span></div>
+    <div class="number" style="transform: rotate(210deg) translateY(-85px);"><span style="transform: rotate(-210deg);">VII</span></div>
+    <div class="number" style="transform: rotate(240deg) translateY(-85px);"><span style="transform: rotate(-240deg);">VIII</span></div>
+    <div class="number" style="transform: rotate(270deg) translateY(90px) scale(2);"><span style="transform: rotate(-270deg);">IX</span></div>
+    <div class="number" style="transform: rotate(270deg) translateY(-230px) scale(0.5);"><span style="transform: rotate(0deg);">口</span></div>
+    <div class="number" style="transform: rotate(300deg) translateY(-85px);"><span style="transform: rotate(-300deg);">X</span></div>
+    <div class="number" style="transform: rotate(330deg) translateY(-85px);"><span style="transform: rotate(-330deg);">XI</span></div>
+    <div class="number" style="transform: rotate(360deg) translateY(90px) scale(2);"><span style="transform: rotate(-360deg);">XII</span></div>
+    <div class="number" style="transform: rotate(360deg) translateY(-230px) scale(0.5);"><span style="transform: rotate(0deg);">口</span></div>
+    <div class="square" id="squareHour"></div>
+      <div class="square" id="squareMinute"></div>
+      <div class="square" id="squareSecond"></div>
+      <div class="square" id="clockPoint"></div>
+      <div class="square" id="center"></div>
+      <div class="Name">sinTheta</div>
+
+      <div class="hand hour" id="hourHand"></div>
+      <div class="hand minute" id="minuteHand"></div>
+      <div class="hand second" id="secondHand"></div>
+    </div>
+      
+    </div>
+
+    <script src="./js/test.js"></script>
+    <script src="./js/clock.js"></script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+
+.clock {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 700px;
+			display: flex;
+			user-select: none;
+			
+        }
+		
+        .hand {
+			width: 50%;
+			height: 50%;
+            position: absolute;
+            background: rgb(255, 255, 255);
+            transform-origin: 50% 100%;
+            bottom: 50%;
+			transition: all 0.1s ease-in-out;
+        }
+        .hour {
+			top: 50%;
+			left: 50%; ;
+            width: 0.6%;
+            height: 15%;
+        }
+        .minute {
+			top: 50%;
+			left: 50%;
+            width: 0.4%;
+            height: 25%;
+        }
+        .second {
+			top: 50%;
+			left: 50%;
+            width: 0.2%;
+            height: 30%;
+            background: rgb(255, 255, 255);
+        }
+        .square {
+            position: absolute;
+			width: 85%;
+			height: 85%;
+            top: 50%;
+            left: 50%;
+			border: 4px solid rgb(255, 255, 255);
+            transform-origin: center center;
+            transition: all 0.1s ease-in-out;
+        }
+		.Name{
+			 position: absolute;
+			 font-size: 300%;
+			 /*样式：仿宋*/
+			  font-family: "Blackadder ITC", "微软雅黑", sans-serif;
+			  text-shadow:  0 0 10px rgba(255, 255, 255, 0.221);
+            top: 35%;
+            left: 42%;
+			color: rgb(255, 255, 255);
+		}
+		#clockPoint{
+			width: 2%;
+            height: 2%;
+            border: 2px solid rgb(255, 255, 255);
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.221);
+		}
+		#center{
+			width: 0.4%;
+            height: 0.4%;
+			background-color: rgb(255, 255, 255);
+		}
+        #squareHour {
+            
+            
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        #squareMinute {
+            
+           
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        #squareSecond {
+            
+            
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.2);
+        }

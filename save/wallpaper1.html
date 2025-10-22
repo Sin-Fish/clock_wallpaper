@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Spiral Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #000;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            transform-style: preserve-3d;
+        }
+
+        .pillar {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 200vh;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .gallery {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform ⅛s ease-out;
+        }
+
+        .card {
+            position: absolute;
+            left: 50%;
+            width: 300px;
+            height: 200px;
+            background: rgba(255, 255, 255, 1);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            transform-style: preserve-3d;
+            overflow: hidden;
+            transition: transform 0.5s;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+       
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="pillar"></div>
+        <div class="gallery">
+            
+        </div>
+    </div>
+    <div class="particles"></div>
+
+    <script>
+        const gallery = document.querySelector('.gallery');
+const ball = document.querySelector('.ball');
+const particlesContainer = document.querySelector('.particles');
+
+// 创建卡片
+const numCards = 10;
+const radius = 400;
+const cardHeight = 200;
+
+for (let i = 0; i < numCards; i++) {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const img = document.createElement('img');
+    img.src = `/placeholder.svg?height=${cardHeight}&width=300`;
+    card.appendChild(img);
+
+    const angle = (i / numCards/ 0.75) * Math.PI * 2;
+    const y = (i - numCards / 2) * 150;
+
+    card.style.transform = `
+        translate3d(${Math.cos(angle) * radius}px, ${y}px, ${Math.sin(angle) * radius}px)
+        rotateY(${-angle * 180 / (1 * Math.PI)}deg)
+    `;
+
+    gallery.appendChild(card);
+}
+
+// 滚动处理
+let currentRotation = 0;
+let targetRotation = 0;
+let autoPlaySpeed = 0.005; // 自动播放的速度
+let isAutoPlaying = true; // 是否正在自动播放
+let autoPlayTimeout; // 用于恢复自动播放的超时
+
+window.addEventListener('wheel', (e) => {
+    targetRotation += e.deltaY * 0.06;
+    clearTimeout(autoPlayTimeout); // 用户交互时清除超时
+    isAutoPlaying = false; // 用户交互时暂停自动播放
+    // 设置超时以恢复自动播放
+    autoPlayTimeout = setTimeout(() => {
+        isAutoPlaying = true;
+    }, 2000); // 2秒后恢复自动播放
+});
+
+// 小球动画
+
+
+// 创建粒子
+function createParticle() {
+   const particle = document.createElement('div');
+            particle.className = 'particle';
+
+            const size = Math.random() * 3 + 1;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+
+            const startX = Math.random() * window.innerWidth;
+            const startY = -10;
+			
+
+            particle.style.left = `${startX}px`;
+            particle.style.top = `${startY}px`;
+
+            const hue = Math.random() * 60 + 240; // Blue to purple range
+            particle.style.background = `hsla(${hue}, 100%, 75%, 0.7)`;
+
+            particlesContainer.appendChild(particle);
+
+            let posY = startY;
+            let speed = Math.random() * 2 + 1;
+
+            function updateParticle() {
+                posY += speed;
+                particle.style.transform = `translateY(${posY}px)`;
+
+                if (posY > window.innerHeight) {
+                    particle.remove();
+                } else {
+                    requestAnimationFrame(updateParticle);
+                }
+            }
+
+            requestAnimationFrame(updateParticle);
+}
+
+// 动画循环
+function animate() {
+    if (isAutoPlaying) {
+        targetRotation += autoPlaySpeed *20; // 自动播放时增加旋转
+    }
+    currentRotation += (targetRotation - currentRotation) * 0.1;
+    gallery.style.transform = `rotateY(${currentRotation}deg)`;
+
+    if (Math.random() < 0.1) createParticle();
+
+    requestAnimationFrame(animate);
+}
+
+// 开始动画
+animate();
+setInterval(moveBall, 2000);
+    </script>
+</body>
+</html>

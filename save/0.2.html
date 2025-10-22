@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>壁纸</title>
+    <style>
+        body, html {
+            position: absolute;
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: rgb(32, 33, 41);
+            /* 隐藏鼠标光标 */
+        }
+        
+        canvas {
+            position: absolute;
+            display: block;
+        }
+    </style>
+    <link rel="stylesheet" href="clockStyle.css">
+</head>
+<body>
+    <div class="clock">
+        <div class="square" id="clockPoint">
+            <div class="square" id="center"></div>
+        </div>
+        <div class="square" id="squareHour"></div>
+        <div class="square" id="squareMinute"></div>
+        <div class="square" id="squareSecond"></div>
+        <div class="Name">sinTheta</div>
+        <div class="hand hour" id="hourHand"></div>
+        <div class="hand minute" id="minuteHand"></div>
+        <div class="hand second" id="secondHand"></div>
+    </div>
+    <canvas id="canvas"></canvas>
+    
+    <script src="cursor2.js"></script>
+    
+    <script src="dino.js"></script> <!-- 新增脚本 -->
+<script src="clock.js"></script>
+</body>
+</html>

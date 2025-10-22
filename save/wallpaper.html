@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced 3D Carousel</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+        #scene {
+            width: 100%;
+            height: 100%;
+            perspective: 1000px;
+            overflow: hidden;
+        }
+        .carousel {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        .item {
+            position: absolute;
+            width: 300px;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            transition: all 0.5s;
+            opacity: 0;
+        }
+        .pillar {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 4px;
+            height: 80%;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.5), transparent);
+        }
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="scene">
+        <div class="carousel"></div>
+        <div class="pillar"></div>
+    </div>
+
+    <script>
+        const scene = document.getElementById('scene');
+        const carousel = document.querySelector('.carousel');
+        const itemCount = 20;
+        const visibleItems = 5;
+        const itemHeight = 200;
+        const itemSpacing = 250;
+        let currentIndex = 0;
+
+        function createItems() {
+            for (let i = 0; i < itemCount; i++) {
+                const item = document.createElement('div');
+                item.className = 'item';
+                item.style.backgroundImage = `url('/placeholder.svg?height=200&width=300&text=Image${i+1}')`;
+                item.textContent = `Item ${i + 1}`;
+                carousel.appendChild(item);
+            }
+        }
+
+        function updateItemPositions() {
+            const items = document.querySelectorAll('.item');
+            items.forEach((item, index) => {
+                const adjustedIndex = (index - currentIndex + itemCount) % itemCount;
+                const y = (adjustedIndex - Math.floor(visibleItems / 2)) * itemSpacing;
+                const z = -Math.abs(y) * 2;
+                const scale = 1 - Math.abs(y) / (visibleItems * itemSpacing);
+                const opacity = scale;
+
+                item.style.transform = `translateY(${y}px) translateZ(${z}px) scale(${scale})`;
+                item.style.opacity = opacity;
+            });
+        }
+
+        function handleWheel(event) {
+            event.preventDefault();
+            currentIndex += Math.sign(event.deltaY);
+            currentIndex = (currentIndex + itemCount) % itemCount;
+            updateItemPositions();
+        }
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 4 + 1;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.top = `${Math.random() * 100}%`;
+            scene.appendChild(particle);
+
+            const duration = Math.random() * 10 + 5;
+            const targetX = Math.random() * 700 - 50;
+            const targetY = Math.random() * 100 - 50;
+
+            particle.animate([
+                { transform: 'translate3d(0, 0)' },
+                { transform: `translate(${targetX}vw, ${targetY}vh)` }
+            ], {
+                duration: duration * 1000,
+                easing: 'linear',
+                iterations: Infinity
+            });
+
+            setTimeout(() => particle.remove(), duration * 1000);
+        }
+
+        createItems();
+        updateItemPositions();
+        window.addEventListener('wheel', handleWheel, { passive: false });
+
+        // Create particles
+        setInterval(createParticle, 200);
+    </script>
+</body>
+</html>

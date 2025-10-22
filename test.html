@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>桌面宠物</title>
+<style>
+  #petCanvas {
+    position: absolute;
+    left: 30%;
+    top: 70%;
+  }
+  #dialog {
+    display: none; /* 默认隐藏 */
+    position: absolute;
+    background-color: white;
+    border: 6px solid #ccc;
+    padding: 9px;
+    z-index: 100;
+  }
+</style>
+</head>
+<body>
+<canvas id="petCanvas" ></canvas>
+<div id="dialog">
+  <button onclick="playWithPet()">玩耍</button>
+  <button onclick="hideDialog()">关闭</button>
+</div>
+
+<script src="deskPet.js"></script>
+</body>
+</html>

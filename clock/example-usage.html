@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时钟组件使用示例</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        
+        .example-section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .code-sample {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+        }
+        
+        .explanation {
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+        
+        /* 设置时钟容器大小 */
+        .clock-container {
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            position: relative;
+        }
+        
+        .full-width-clock {
+            width: 100%;
+            height: 400px;
+            margin: 20px 0;
+        }
+        
+        .large-clock {
+            width: 100%;
+            height: 500px;
+            margin: 20px 0;
+            background: #222;
+            border-radius: 10px;
+        }
+        
+        .interactive-clock {
+            width: 400px;
+            height: 400px;
+            margin: 20px auto;
+            background: #222;
+            border-radius: 10px;
+        }
+        
+        .instructions {
+            text-align: center;
+            padding: 10px;
+            background: #e9e9e9;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .custom-params {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .param-control {
+            margin: 10px;
+        }
+        
+        .param-control label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .param-control input {
+            width: 80px;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>时钟组件使用示例</h1>
+        
+        <div class="example-section">
+            <h2>基本用法</h2>
+            <div class="explanation">
+                <p>这是最简单的使用方式，只需要引入JavaScript文件并在HTML中添加自定义元素标签即可。</p>
+            </div>
+            
+            <div class="code-sample">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;script src="clock-component.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;clock-component&gt;&lt;/clock-component&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </div>
+            
+            <div class="clock-container">
+                <clock-component></clock-component>
+            </div>
+        </div>
+        
+        <div class="example-section">
+            <h2>自定义参数</h2>
+            <div class="explanation">
+                <p>可以通过自定义属性来调整时钟的外观参数：</p>
+                <ul>
+                    <li><code>outer-ring-distance</code>: 外圈数字距离圆心的距离（默认：-110）</li>
+                    <li><code>inner-ring-distance</code>: 内圈数字距离圆心的距离（默认：60）</li>
+                    <li><code>main-numbers-distance</code>: 四个最大数字（III、VI、IX、XII）距离圆心的距离（默认：90）</li>
+                    <li><code>dot-numbers-distance</code>: 内圈方点距离圆心的距离（默认：-60）</li>
+                    <li><code>outer-dot-distance</code>: 外圈方点距离圆心的距离（默认：-290）</li>
+                    <li><code>inner-dot-distance</code>: 内圈方点距离圆心的距离（默认：-60）</li>
+                </ul>
+            </div>
+            
+            <div class="code-sample">
+&lt;clock-component 
+    outer-ring-distance="-120"
+    inner-ring-distance="70"
+    main-numbers-distance="100"
+    dot-numbers-distance="-70"
+    outer-dot-distance="-300"
+    inner-dot-distance="-70"&gt;
+&lt;/clock-component&gt;
+            </div>
+            
+            <div class="custom-params">
+                <div class="param-control">
+                    <label for="outerRingDistance">外圈数字距离:</label>
+                    <input type="number" id="outerRingDistance" value="-110" step="10">
+                </div>
+                <div class="param-control">
+                    <label for="innerRingDistance">内圈数字距离:</label>
+                    <input type="number" id="innerRingDistance" value="60" step="10">
+                </div>
+                <div class="param-control">
+                    <label for="mainNumbersDistance">主要数字距离:</label>
+                    <input type="number" id="mainNumbersDistance" value="90" step="10">
+                </div>
+                <div class="param-control">
+                    <label for="outerDotDistance">外圈方点距离:</label>
+                    <input type="number" id="outerDotDistance" value="-290" step="10">
+                </div>
+                <div class="param-control">
+                    <label for="innerDotDistance">内圈方点距离:</label>
+                    <input type="number" id="innerDotDistance" value="-60" step="10">
+                </div>
+            </div>
+            
+            <div class="interactive-clock">
+                <clock-component 
+                    id="customizableClock"
+                    outer-ring-distance="-110"
+                    inner-ring-distance="60"
+                    main-numbers-distance="90"
+                    outer-dot-distance="-290"
+                    inner-dot-distance="-60">
+                </clock-component>
+            </div>
+        </div>
+        
+        <div class="example-section">
+            <h2>自适应容器</h2>
+            <div class="explanation">
+                <p>改进后的时钟组件可以自适应不同尺寸的容器，保持良好的显示效果。</p>
+            </div>
+            
+            <div class="code-sample">
+&lt;style&gt;
+.responsive-clock {
+    width: 100%;
+    height: 400px;
+}
+&lt;/style&gt;
+
+&lt;div class="responsive-clock"&gt;
+    &lt;clock-component&gt;&lt;/clock-component&gt;
+&lt;/div&gt;
+            </div>
+            
+            <div class="full-width-clock">
+                <clock-component></clock-component>
+            </div>
+        </div>
+        
+        <div class="example-section">
+            <h2>大尺寸展示</h2>
+            <div class="explanation">
+                <p>在大尺寸容器中，时钟的内外两圈数字和装饰元素更加清晰可见。</p>
+            </div>
+            
+            <div class="large-clock">
+                <clock-component></clock-component>
+            </div>
+        </div>
+        
+        <div class="example-section">
+            <h2>交互式时钟（可拖动）</h2>
+            <div class="explanation">
+                <p>时钟支持拖动操作，你可以通过拖动时针、分针或秒针来调整时间。</p>
+                <div class="instructions">
+                    <p><strong>操作说明：</strong></p>
+                    <p>1. 用鼠标按住时针、分针或秒针</p>
+                    <p>2. 拖动鼠标来调整时间</p>
+                    <p>3. 松开鼠标完成时间调整</p>
+                </div>
+            </div>
+            
+            <div class="interactive-clock">
+                <clock-component></clock-component>
+            </div>
+        </div>
+        
+        <div class="example-section">
+            <h2>不同尺寸的时钟</h2>
+            <div class="explanation">
+                <p>时钟组件可以适应不同大小的容器，无论是大是小都能正常显示。</p>
+            </div>
+            
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+                <div style="width: 150px; height: 150px; margin: 10px; background: #222; border-radius: 10px;">
+                    <clock-component></clock-component>
+                </div>
+                <div style="width: 200px; height: 200px; margin: 10px; background: #222; border-radius: 10px;">
+                    <clock-component></clock-component>
+                </div>
+                <div style="width: 100px; height: 100px; margin: 10px; background: #222; border-radius: 10px;">
+                    <clock-component></clock-component>
+                </div>
+            </div>
+        </div>
+        
+        <div class="example-section">
+            <h2>百分比尺寸容器</h2>
+            <div class="explanation">
+                <p>时钟组件也支持使用百分比单位定义的容器。</p>
+            </div>
+            
+            <div style="width: 50%; height: 300px; background: #222; margin: 0 auto; border-radius: 10px;">
+                <clock-component></clock-component>
+            </div>
+        </div>
+        
+        <div class="example-section">
+            <h2>时钟特色</h2>
+            <div class="explanation">
+                <p>更新后的时钟组件具有以下特色：</p>
+                <ul>
+                    <li>内外两圈罗马数字显示</li>
+                    <li>外圈数字更大更突出（III、VI、IX、XII）</li>
+                    <li>内外圈都有空心方点装饰</li>
+                    <li>精美的指针设计</li>
+                    <li>可拖拽调整时间</li>
+                    <li>响应式设计，适应不同尺寸容器</li>
+                    <li>始终保持方形边框</li>
+                    <li>支持自定义参数调整外观</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入时钟组件 -->
+    <script src="clock-component.js"></script>
+    
+    <script>
+        // 更新时钟参数的示例
+        const params = {
+            outerRingDistance: document.getElementById('outerRingDistance'),
+            innerRingDistance: document.getElementById('innerRingDistance'),
+            mainNumbersDistance: document.getElementById('mainNumbersDistance'),
+            outerDotDistance: document.getElementById('outerDotDistance'),
+            innerDotDistance: document.getElementById('innerDotDistance')
+        };
+        
+        const clock = document.getElementById('customizableClock');
+        
+        Object.values(params).forEach(input => {
+            input.addEventListener('change', () => {
+                clock.setAttribute('outer-ring-distance', params.outerRingDistance.value);
+                clock.setAttribute('inner-ring-distance', params.innerRingDistance.value);
+                clock.setAttribute('main-numbers-distance', params.mainNumbersDistance.value);
+                clock.setAttribute('outer-dot-distance', params.outerDotDistance.value);
+                clock.setAttribute('inner-dot-distance', params.innerDotDistance.value);
+            });
+        });
+    </script>
+</body>
+</html>
